@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 172">
+<defs>
+  <pattern id="glass" width="16" height="14" patternUnits="userSpaceOnUse">
+    <rect width="16" height="14" fill="#4787bf"/>
+    <path d="M0 14V0H16" stroke="#bcdfef" stroke-width="2" fill="none"/>
+  </pattern>
+  <g id="tree">
+    <path d="M0 0Q-36 0-14-40Q0-78 14-40Q36 0 0 0" fill="currentColor"/>
+    <path stroke="#144878" stroke-width="2" fill="none"
+          d="M0-38v55M0-10l11-13M0-19l-8-8"/>
+  </g>
+</defs>
+<circle cx="372" cy="75" r="59" fill="#ffce59"/>
+<path fill="white" d="M8 91q4-10 21-10q23-43 51 0q19-5 28 10z
+  M374 53q7-13 25-10q15-36 46-2q19-2 26 12z"/>
+<path fill="#b4d1ed" d="M20 172V127h39v-22h29v33h32v-17h261V83h38v44h81v45"/>
+<path fill="none" stroke="#4681b7" stroke-dasharray="5 4"
+  d="M0 56Q104 50 68 27C44 12 47 75 130 31"/>
+<path fill="#2063b4" d="M117 27l46-15-23 33-6-11z"/>
+<path fill="#93c3ea" d="M131 33l32-21-27 24-6 6z"/>
+<path fill="#fbefda" d="M100 172V77h288v95"/>
+<path fill="url(#glass)" d="M110 84h264v88H110z"/>
+<path fill="#17518e" d="M91 73h306v7H91zM110 111h264v5H110z"/>
+<path fill="#fff7e7" d="M158 157V49h185v108"/>
+<path fill="#3068a0" d="M150 47h199v6H150zM166 56h169v85H166z"/>
+<path fill="url(#glass)" d="M172 56h158v83H172z"/>
+<path fill="#fff" opacity=".21" d="M234 56h44l-66 78h-40zM295 56h15l-65 78h-15z"/>
+<path fill="#184789" d="M185 115h131v23H185z"/>
+<path stroke="#9bd0e5" stroke-width="2" d="M207 119v15m20 0v-15m44 0v15m20 0v-15"/>
+<path fill="#fdf9ef" d="M176 109h149v8H176z"/>
+<text x="250" y="41" fill="#13478e" text-anchor="middle"
+  font-family="sans-serif" font-size="16" font-weight="bold">图书馆 LIBRARY</text>
+<path fill="#fff" d="M142 172l48-39h121l47 39"/>
+<path fill="#f06751" d="M184 139l7-6h119l7 6"/>
+<path fill="#ff9841" d="M178 145l6-6h133l6 6"/>
+<path fill="#ffd555" d="M172 151l6-6h145l6 6"/>
+<path fill="#59bd86" d="M166 157l6-6h157l6 6"/>
+<path fill="#45bfdd" d="M160 163l6-6h169l6 6"/>
+<path fill="#4775d3" d="M154 169l6-6h181l6 6"/>
+<path fill="#785cc3" d="M151 172l3-3h193l3 3"/>
+<g color="#71bf95">
+  <use href="#tree" x="68" y="163"/><use href="#tree" x="351" y="155"/>
+  <use href="#tree" transform="translate(449 169) scale(1.7)"/>
+</g>
+<g color="#339280">
+  <use href="#tree" transform="translate(115 165) scale(1.65)"/>
+  <use href="#tree" transform="translate(389 165) scale(1.46)"/>
+</g>
+<path fill="#195777" d="M0 172q12-21 29-12q35-40 74-12q31-16 55 24
+  M348 172q31-47 67-20q24-34 57-23l28-5v48"/>
+<path fill="#8ad2a3" d="M54 172q23-22 47 0M398 172q11-22 35-13
+  q29-32 53-7l14-5v25"/>
+</svg>

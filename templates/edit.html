@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<a class="back" href="{{ back }}">← 返回自习地点</a>
+<div class="editor">
+  <section>
+    <small>仙林校区　{{ room.zone }}</small>
+    <h1>{{ room.name }}</h1>
+    <p>{{ room.tip }}</p>
+    {% if room.power %}<strong class="plug">有插座</strong>{% endif %}
+  </section>
+  <form method="post">
+    <input type="hidden" name="token" value="{{ session.owner }}">
+    <h2>现在还有多少空位？</h2>
+    <p>按现场情况选择，帮下一位邮子少走一趟。</p>
+    <div class="options">
+      {% for i in (2,1,0) %}
+      <label class="s{{ i }}">
+        <input type="radio" name="seats" required value="{{ i }}"
+               {{ 'checked' if own.seats==i }}>
+        {{ labels[i] }}
+      </label>
+      {% endfor %}
+    </div>
+    <label>留句话给同学 <small>选填，最多 40 个字</small>
+      <textarea rows="3" name="note" maxlength="40"
+        placeholder="比如，北侧靠窗还有两个座位。">{{ own.note }}</textarea>
+    </label>
+    {% if own %}
+    <small>上次反馈于 {{ own.seen.strftime('%m 月 %d 日 %H:%M') }}，
+      再次提交将覆盖原记录。</small>
+    {% endif %}
+    <div class="line actions">
+      <button>{{ '保存修改' if own else '提交反馈' }} →</button>
+      {% if own %}
+      <button class="delete" name="action" value="delete" formnovalidate
+        onclick="return confirm('撤回你在这里的反馈？')">撤回反馈</button>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}

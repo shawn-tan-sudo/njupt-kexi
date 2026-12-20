@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="post">NJUPT　XIANLIN</div>
+  <h1>下节课前，去哪儿自习？</h1>
+  <p>扣掉两段步行时间，再留 5 分钟提前进教室。</p>
+</section>
+<form class="filter">
+  <input type="hidden" name="zone" value="{{ zone }}">
+  {% for k, label, val in [('start','现在位置',start),('end','下节课',end)] %}
+  <label>{{ label }}
+    <select name="{{ k }}">
+      {% for x in places %}
+      <option value="{{ x }}" {{ 'selected' if val==x }}>
+        {{ places[x] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% endfor %}
+  <label>课间时长
+    <span class="time"><input type="number" name="gap" required
+      min="10" max="240" value="{{ gap }}">分钟</span>
+  </label>
+  {% for k, text in [('power','需要插座'),('free','只看有位')] %}
+  <label class="check"><input type="checkbox" name="{{ k }}"
+    {{ 'checked' if k in request.args }}>{{ text }}</label>
+  {% endfor %}
+  <button>查找座位 <b>→</b></button>
+</form>
+{% for message in get_flashed_messages() %}
+<p class="success" role="status">{{ message }}</p>
+{% endfor %}
+<div class="line results">
+  <nav>
+    {% for z,n in counts.items() %}
+    <a class="{{ 'active' if z==zone }}"
+       href="{{ url_for('home', **dict(g.filters, zone=z)) }}">
+       {{ z }} <em>{{ n }}</em></a>
+    {% endfor %}
+  </nav>
+  <small class="push">空位充足优先，同等座况按可自习时长排序</small>
+</div>
+<div class="grid">
+  {% for r in rooms %}
+  <article>
+    <div class="line">
+      <strong class="state s{{ r.seats }}">{{ labels[r.seats] }}</strong>
+      <small>{{ '暂无近期反馈' if r.age==none else
+        (r.age|string + ' 分钟前' if r.age else '刚刚更新') }}</small>
+      <small class="push">{{ r.zone }}</small>
+      {% if r.power %}<small class="plug">有插座</small>{% endif %}
+    </div>
+    <div class="line title">
+      <h2>{{ r.name }}</h2>
+      <span class="push">{{ '若有位' if r.seats in (0,none) else '可自习' }}
+        <b>{{ r.left }}</b> 分钟</span>
+    </div>
+    <p>{{ r.note or r.tip }}</p>
+    <div class="line bottom">
+      <span>去程 {{ r.go }} 分钟</span>→<span>赶课 {{ r.onward }} 分钟</span>
+      <a class="push" href="{{ url_for('edit', rid=r.id, **g.filters) }}">
+        {{ '管理反馈' if r.mine else '更新座况' }} ↗</a>
+    </div>
+  </article>
+  {% else %}
+  <p class="empty">没有符合条件的地点。请放宽筛选条件或调整时长。
+    <a href="/">恢复默认</a></p>
+  {% endfor %}
+</div>
+{% endblock %}
